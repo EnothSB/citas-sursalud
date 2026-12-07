@@ -1,6 +1,14 @@
 Enlace de despliegue - Sistema de citas médicas Sur Salud
 Estudiante: Enoth Salcedo Blandon
 
+APLICACIÓN PUBLICADA (Render):
+  Cliente web:  https://citas-sursalud.onrender.com/
+  Swagger:      https://citas-sursalud.onrender.com/swagger-ui.html
+  API:          https://citas-sursalud.onrender.com/medicos
+  (Plan gratuito: si estuvo sin uso, la primera carga tarda cerca de un minuto.)
+
+Código fuente: https://github.com/EnothSB/citas-sursalud
+
 Ejecución local:
   docker compose up -d mysql phpmyadmin
   java -jar citas-sursalud.jar   ->  http://localhost:8080
@@ -8,7 +16,5 @@ Ejecución local:
   Swagger:      http://localhost:8080/swagger-ui.html
   phpMyAdmin:   http://localhost:8081/   (usuario citas, clave citas)
 
-Despliegue en la nube (Render): el proyecto incluye Dockerfile, docker-compose.yml y render.yaml listos.
-Pasos: subir el proyecto a GitHub -> Render -> New > Blueprint -> elegir el repositorio.
-Para usar MySQL en la nube, definir DB_URL, DB_USER y DB_PASSWORD en Render.
-La imagen Docker fue construida y probada con MySQL (evidencias/t03_docker.png y t04_contenedor_navegador.png).
+Despliegue en Render: Dockerfile + render.yaml. En Render el servicio usa el perfil h2;
+para MySQL en la nube, definir DB_URL, DB_USER y DB_PASSWORD.
