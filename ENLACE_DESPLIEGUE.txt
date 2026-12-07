@@ -1,20 +1,18 @@
-Enlace de despliegue - Sistema de citas médicas Sur Salud
+Caso de estudio: Sistema de gestión de citas médicas en la nube - Clínica Sur Salud
 Estudiante: Enoth Salcedo Blandon
+Lenguajes de programación para aplicaciones de nube - Politécnico Internacional 2026
 
-APLICACIÓN PUBLICADA (Render):
-  Cliente web:  https://citas-sursalud.onrender.com/
-  Swagger:      https://citas-sursalud.onrender.com/swagger-ui.html
-  API:          https://citas-sursalud.onrender.com/medicos
+ENLACE DE DESPLIEGUE (Render):
+  Aplicación:  https://citas-sursalud.onrender.com/
+  Swagger:     https://citas-sursalud.onrender.com/swagger-ui.html
+  API:         https://citas-sursalud.onrender.com/medicos
   (Plan gratuito: si estuvo sin uso, la primera carga tarda cerca de un minuto.)
 
-Código fuente: https://github.com/EnothSB/citas-sursalud
+CÓDIGO FUENTE: https://github.com/EnothSB/citas-sursalud
 
-Ejecución local:
-  docker compose up -d mysql phpmyadmin
-  java -jar citas-sursalud.jar   ->  http://localhost:8080
-  Cliente web:  http://localhost:8080/
-  Swagger:      http://localhost:8080/swagger-ui.html
-  phpMyAdmin:   http://localhost:8081/   (usuario citas, clave citas)
+El .zip contiene el documento técnico (PDF), el archivo citas-sursalud.jar y la carpeta
+CasoEstudio_CitasSurSalud con el código fuente, las evidencias y los diagramas.
 
-Despliegue en Render: Dockerfile + render.yaml. En Render el servicio usa el perfil h2;
-para MySQL en la nube, definir DB_URL, DB_USER y DB_PASSWORD.
+Ejecución local: docker compose up -d mysql phpmyadmin  y luego  java -jar citas-sursalud.jar
+  Aplicación: http://localhost:8080   Swagger: http://localhost:8080/swagger-ui.html
+  phpMyAdmin: http://localhost:8081 (usuario citas, clave citas)
