@@ -1,0 +1,14 @@
+Enlace de despliegue - Sistema de citas médicas Sur Salud
+Estudiante: Enoth Salcedo Blandon
+
+Ejecución local:
+  docker compose up -d mysql phpmyadmin
+  java -jar citas-sursalud.jar   ->  http://localhost:8080
+  Cliente web:  http://localhost:8080/
+  Swagger:      http://localhost:8080/swagger-ui.html
+  phpMyAdmin:   http://localhost:8081/   (usuario citas, clave citas)
+
+Despliegue en la nube (Render): el proyecto incluye Dockerfile, docker-compose.yml y render.yaml listos.
+Pasos: subir el proyecto a GitHub -> Render -> New > Blueprint -> elegir el repositorio.
+Para usar MySQL en la nube, definir DB_URL, DB_USER y DB_PASSWORD en Render.
+La imagen Docker fue construida y probada con MySQL (evidencias/t03_docker.png y t04_contenedor_navegador.png).

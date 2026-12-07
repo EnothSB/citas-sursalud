@@ -1,0 +1,7 @@
+target/
+data/
+*.log
+.idea/
+*.iml
+.vscode/
+estilos-ui/node_modules/

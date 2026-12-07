@@ -1,0 +1,9 @@
+target/
+data/
+.mvn/wrapper/maven-wrapper.jar
+evidencias/
+documentacion/
+*.log
+.idea/
+.vscode/
+estilos-ui/

@@ -1,0 +1,16 @@
+# Blueprint de Render: crea el servicio web a partir del Dockerfile.
+# En Render: New > Blueprint > seleccionar el repositorio de GitHub con este proyecto.
+# Render no ofrece MySQL gratuito: el perfil h2 permite una demostración sin base externa.
+# Para usar MySQL, quitar SPRING_PROFILES_ACTIVE y definir DB_URL, DB_USER y DB_PASSWORD.
+services:
+  - type: web
+    name: citas-sursalud
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /medicos
+    envVars:
+      - key: JAVA_TOOL_OPTIONS
+        value: "-Xmx350m"
+      - key: SPRING_PROFILES_ACTIVE
+        value: h2

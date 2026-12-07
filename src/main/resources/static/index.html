@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sur Salud · Citas médicas</title>
+  <link rel="stylesheet" href="css/app.css?v=2">
+  <script>if (localStorage.getItem("tema") === "oscuro") document.documentElement.classList.add("dark");</script>
+</head>
+<body class="min-h-screen bg-muted/40 text-foreground antialiased">
+<!-- Cliente web de la API REST de citas (componentes Basecoat, estilo shadcn/ui).
+     Estudiante: Enoth Salcedo Blandon. Docente: Elizabeth Paola Narváez Paz. -->
+<header class="sticky top-0 z-20 border-b bg-background/90 backdrop-blur">
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
+    <div class="flex min-w-0 items-center gap-3">
+      <div class="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-5" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></svg></div>
+      <div class="min-w-0 leading-tight">
+        <p class="font-semibold">Clínica Sur Salud</p>
+        <p class="truncate text-xs text-muted-foreground">Soacha, Cundinamarca · Citas médicas en la nube</p>
+      </div>
+    </div>
+    <div class="flex shrink-0 items-center gap-2">
+      <a class="btn" data-variant="outline" data-size="sm" href="swagger-ui.html" target="_blank" title="Documentación de la API (Swagger)" aria-label="Documentación de la API (Swagger)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg><span class="hidden sm:inline">API · Swagger</span></a>
+      <button id="tema" class="btn" data-variant="ghost" data-size="icon-sm" title="Cambiar tema" aria-label="Cambiar tema"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+    </div>
+  </div>
+  <div class="tabs mx-auto max-w-6xl overflow-x-auto px-4">
+    <nav role="tablist" aria-orientation="horizontal" data-variant="line">
+      <button type="button" role="tab" aria-selected="true" data-vista="citas"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg> Citas</button>
+      <button type="button" role="tab" aria-selected="false" data-vista="pacientes"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> Pacientes</button>
+      <button type="button" role="tab" aria-selected="false" data-vista="medicos"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4" aria-hidden="true"><path d="M11 2v2"/><path d="M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></svg> Médicos</button>
+      <button type="button" role="tab" aria-selected="false" data-vista="reportes"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg> Reportes</button>
+    </nav>
+  </div>
+</header>
+
+<main class="mx-auto grid max-w-6xl gap-6 px-4 py-6">
+  <div id="aviso" class="alert" role="status" hidden><section id="aviso-texto"></section></div>
+
+  <section id="vista-citas" class="vista grid gap-6">
+    <div class="card">
+      <header><h2>Solicitar una cita</h2><p>Solo se muestran las franjas libres del médico en la fecha elegida.</p></header>
+      <section>
+        <form id="form-cita" class="grid items-end gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          <div class="field"><label for="c-paciente">Paciente</label><select id="c-paciente" class="select w-full" name="pacienteId" required></select></div>
+          <div class="field"><label for="c-medico">Médico</label><select id="c-medico" class="select w-full" name="medicoId" required></select></div>
+          <div class="field"><label for="c-fecha">Fecha</label><input id="c-fecha" type="date" name="fecha" required></div>
+          <div class="field"><label for="c-hora">Hora disponible</label><select id="c-hora" class="select w-full" name="hora" required></select></div>
+          <button type="submit" class="btn"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg> Agendar cita</button>
+        </form>
+      </section>
+    </div>
+    <div class="card">
+      <header><h2>Citas</h2><p>Programadas, atendidas y canceladas (el historial no se borra).</p></header>
+      <section class="grid gap-4">
+        <div class="flex w-full flex-wrap gap-2 sm:w-auto" role="group" aria-label="Filtros">
+          <input type="date" id="filtro-fecha" class="input min-w-0 flex-1 sm:w-auto sm:flex-none" title="Filtrar por fecha" aria-label="Filtrar por fecha">
+          <select id="filtro-estado" class="select min-w-0 flex-1 sm:w-auto sm:flex-none" aria-label="Filtrar por estado"><option value="">Todos los estados</option><option>PROGRAMADA</option><option>ATENDIDA</option><option>CANCELADA</option></select>
+        </div>
+        <div class="table-container"><table class="table">
+          <thead><tr><th>#</th><th>Fecha</th><th>Hora</th><th>Paciente</th><th>Médico</th><th>Especialidad</th><th>Estado</th><th class="text-right">Acción</th></tr></thead>
+          <tbody id="tabla-citas"></tbody></table></div>
+      </section>
+    </div>
+  </section>
+
+  <section id="vista-pacientes" class="vista grid gap-6" hidden>
+    <div class="card">
+      <header><h2>Registrar paciente</h2><p>El documento no se puede repetir.</p></header>
+      <section>
+        <form id="form-paciente" class="grid items-end gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          <div class="field"><label for="p-nombre">Nombre completo</label><input id="p-nombre" name="nombre" required maxlength="100" placeholder="Ana María Pérez"></div>
+          <div class="field"><label for="p-doc">Documento</label><input id="p-doc" name="documento" required pattern="\d{5,12}" title="Entre 5 y 12 dígitos" inputmode="numeric" placeholder="1012345678"></div>
+          <div class="field"><label for="p-tel">Teléfono</label><input id="p-tel" type="tel" name="telefono" required pattern="\d{7,10}" title="Entre 7 y 10 dígitos" placeholder="3104567890"></div>
+          <div class="field"><label for="p-correo">Correo</label><input id="p-correo" name="correo" type="email" required placeholder="correo@ejemplo.com"></div>
+          <button type="submit" class="btn"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg> Registrar</button>
+        </form>
+      </section>
+    </div>
+    <div class="grid gap-6 lg:grid-cols-5">
+      <div class="card lg:col-span-3">
+        <header><h2>Pacientes</h2><p>Seleccione un paciente para ver su historial.</p></header>
+        <section><div class="table-container"><table class="table">
+          <thead><tr><th>Nombre</th><th>Documento</th><th>Teléfono</th><th>Correo</th><th class="text-right"></th></tr></thead>
+          <tbody id="tabla-pacientes"></tbody></table></div></section>
+      </div>
+      <div class="card lg:col-span-2">
+        <header><h2 id="titulo-historial">Historial de citas</h2><p id="sub-historial">Ningún paciente seleccionado.</p></header>
+        <section id="historial" class="grid gap-3"></section>
+      </div>
+    </div>
+  </section>
+
+  <section id="vista-medicos" class="vista grid gap-6" hidden>
+    <div class="card">
+      <header><h2>Médicos</h2><p>Especialidad, consultorio y jornada de atención.</p></header>
+      <section><div class="table-container"><table class="table">
+        <thead><tr><th>Nombre</th><th>Especialidad</th><th>Consultorio</th><th>Horario</th><th class="text-right"></th></tr></thead>
+        <tbody id="tabla-medicos"></tbody></table></div></section>
+    </div>
+    <div class="card">
+      <header><h2 id="titulo-agenda">Agenda del médico</h2><p>Citas del día y franjas libres de 30 minutos.</p></header>
+      <section class="grid gap-5">
+        <div class="flex w-full flex-wrap gap-2 sm:w-auto">
+          <select id="agenda-medico" class="select min-w-0 flex-1 sm:w-auto sm:flex-none" aria-label="Médico"></select>
+          <input type="date" id="agenda-fecha" class="input min-w-0 flex-1 sm:w-auto sm:flex-none" aria-label="Fecha de la agenda">
+        </div>
+        <div class="table-container"><table class="table">
+          <thead><tr><th>Hora</th><th>Paciente</th><th>Documento</th><th>Estado</th><th class="text-right">Acción</th></tr></thead>
+          <tbody id="tabla-agenda"></tbody></table></div>
+        <div><p class="mb-2 text-sm font-medium">Franjas libres</p><div id="libres" class="flex flex-wrap gap-2"></div></div>
+      </section>
+      <footer class="border-t">
+        <form id="form-horario" class="grid items-end gap-4 sm:grid-cols-3 lg:max-w-3xl">
+          <div class="field"><label for="h-ini">Inicio de jornada</label><input id="h-ini" class="w-full" type="time" name="horaInicio" step="1800" required></div>
+          <div class="field"><label for="h-fin">Fin de jornada</label><input id="h-fin" class="w-full" type="time" name="horaFin" step="1800" required></div>
+          <button type="submit" class="btn" data-variant="secondary"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Cambiar horario</button>
+        </form>
+      </footer>
+    </div>
+  </section>
+
+  <section id="vista-reportes" class="vista grid gap-6" hidden>
+    <div id="indicadores" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4"></div>
+    <div class="card">
+      <header><h2>Citas por médico</h2><p>Distribución por estado, calculada en la base de datos.</p></header>
+      <section><div class="table-container"><table class="table">
+        <thead><tr><th>Médico</th><th>Especialidad</th><th class="w-1/3">Ocupación</th><th class="text-right">Total</th><th class="text-right">Programadas</th><th class="text-right">Atendidas</th><th class="text-right">Canceladas</th></tr></thead>
+        <tbody id="tabla-reporte"></tbody></table></div></section>
+    </div>
+  </section>
+</main>
+
+<dialog id="confirmar" class="alert-dialog" aria-labelledby="confirmar-titulo">
+  <div>
+    <header><h2 id="confirmar-titulo">¿Cancelar la cita?</h2><p id="confirmar-texto"></p></header>
+    <footer>
+      <button type="button" class="btn" data-variant="outline" data-accion="no">Volver</button>
+      <button type="button" class="btn" data-variant="destructive" data-accion="si">Sí, cancelar</button>
+    </footer>
+  </div>
+</dialog>
+
+<footer class="py-8 text-center text-xs text-muted-foreground">Caso de estudio · Lenguajes de programación para aplicaciones de nube · Enoth Salcedo Blandon · Politécnico Internacional 2026</footer>
+<script src="js/app.js?v=2"></script>
+</body>
+</html>

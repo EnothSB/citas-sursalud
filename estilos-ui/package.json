@@ -1,0 +1,12 @@
+{
+  "name": "citas-sursalud-estilos",
+  "private": true,
+  "scripts": {
+    "build": "tailwindcss -i ./entrada.css -o ../src/main/resources/static/css/app.css --minify"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.3.5",
+    "tailwindcss": "4.3.5",
+    "basecoat-css": "1.3.0"
+  }
+}

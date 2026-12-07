@@ -1,0 +1,45 @@
+Caso de estudio - Sistema de gestión de citas médicas en la nube (Clínica Sur Salud, Soacha)
+Lenguajes de programación para aplicaciones de nube - Politécnico Internacional 2026
+Estudiante: Enoth Salcedo Blandon
+Docente: Elizabeth Paola Narváez Paz
+
+Tecnologías: Spring Boot 4.2 (Java 21), MVC y arquitectura en capas
+(Controller -> Service -> Repository -> MySQL), Spring Data JPA / Hibernate,
+base de datos MySQL 8 administrada con phpMyAdmin, Swagger (springdoc-openapi),
+cliente web con Basecoat (shadcn/ui). Las pruebas automáticas usan H2 en memoria.
+
+Requisitos: Java 21 y Docker Desktop (para MySQL y phpMyAdmin). Maven no hace falta: el proyecto trae mvnw.
+
+0. Iniciar MySQL y phpMyAdmin:
+     docker compose up -d mysql phpmyadmin
+1. Generar el .JAR (compila y ejecuta las 20 pruebas):
+     .\mvnw.cmd clean package
+2. Ejecutar:
+     java -jar target\citas-sursalud.jar
+   (también viene listo en la raíz del .zip: java -jar citas-sursalud.jar)
+3. Abrir en el navegador:
+     http://localhost:8080/                 Cliente web
+     http://localhost:8080/swagger-ui.html  Swagger: probar la API
+     http://localhost:8081/                 phpMyAdmin (usuario citas, clave citas, base sursalud)
+   Si el puerto 8080 está ocupado:  $env:PORT=8090; java -jar target\citas-sursalud.jar
+   Sin MySQL (demostración con H2 en archivo):  java -jar target\citas-sursalud.jar --spring.profiles.active=h2
+
+Servicios REST principales:
+  GET    /pacientes          Consultar pacientes
+  POST   /pacientes          Crear paciente
+  GET    /medicos            Consultar médicos
+  POST   /citas              Crear (solicitar) cita
+  DELETE /citas/{id}         Cancelar cita
+  Además: agenda, disponibilidad y pacientes del médico, cambio de horario,
+  historial del paciente, atender cita y /reportes/resumen.
+
+Todo en contenedores (API + MySQL + phpMyAdmin):
+  docker compose up -d --build
+Despliegue en la nube: Dockerfile + render.yaml (ver documento técnico, sección 6).
+
+Estilos del cliente web (solo si se modifican): cd estilos-ui && npm install && npm run build
+
+Carpetas:
+  src/            Código fuente (controlador, servicio, repositorio, modelo, dto, excepcion, config)
+  evidencias/     Capturas reales de Swagger, cliente web, phpMyAdmin, .JAR y Docker
+  documentacion/  Documento técnico (DOCX y PDF) y diagramas

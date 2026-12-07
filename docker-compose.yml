@@ -1,0 +1,47 @@
+# Clínica Sur Salud - MySQL, phpMyAdmin y la API en contenedores.
+# Estudiante: Enoth Salcedo Blandon · Docente: Elizabeth Paola Narváez Paz
+#   docker compose up -d            -> todo (API en http://localhost:8080, phpMyAdmin en http://localhost:8081)
+#   docker compose up -d mysql phpmyadmin   -> solo la base, para ejecutar el .JAR en el equipo
+# Las claves son solo para desarrollo local; en la nube se definen como variables de entorno.
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: sursalud
+      MYSQL_USER: ${DB_USER:-citas}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-citas}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-raiz}
+      TZ: America/Bogota
+    ports:
+      - "3306:3306"
+    volumes:
+      - datos-mysql:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${DB_ROOT_PASSWORD:-raiz}"]
+      interval: 5s
+      retries: 20
+
+  phpmyadmin:
+    image: phpmyadmin:5
+    environment:
+      PMA_HOST: mysql
+    ports:
+      - "8081:80"
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  api:
+    build: .
+    environment:
+      DB_URL: jdbc:mysql://mysql:3306/sursalud?serverTimezone=America/Bogota
+      DB_USER: ${DB_USER:-citas}
+      DB_PASSWORD: ${DB_PASSWORD:-citas}
+    ports:
+      - "${APP_PORT:-8080}:8080"
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+volumes:
+  datos-mysql:

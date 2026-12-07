@@ -1,0 +1,17 @@
+/* Hoja de estilos del cliente web: Tailwind CSS + Basecoat (componentes de shadcn/ui en HTML).
+   Se compila con: cd estilos-ui && npm install && npm run build  ->  src/main/resources/static/css/app.css */
+@import "tailwindcss";
+@import "basecoat-css";
+@source "../src/main/resources/static";
+
+/* Color de marca de la clínica sobre el tema de shadcn/ui */
+:root {
+  --primary: oklch(0.48 0.13 245);
+  --primary-foreground: oklch(0.985 0 0);
+  --ring: oklch(0.62 0.12 245);
+}
+.dark {
+  --primary: oklch(0.70 0.12 240);
+  --primary-foreground: oklch(0.18 0.03 250);
+  --ring: oklch(0.55 0.1 240);
+}
